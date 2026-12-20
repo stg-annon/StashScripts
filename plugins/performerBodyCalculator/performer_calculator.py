@@ -31,6 +31,7 @@ gender
 hair_color
 tattoos
 piercings
+tags { id }
 """
 
 class StashPerformer:
