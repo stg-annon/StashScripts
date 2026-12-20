@@ -17,7 +17,7 @@ The tags will be generated or will use existing tags, the plugin looks for tags 
 rename `example_config.py` to `config.py`
 if you don't want specific tags you can comment them out in the config
 
-By default all managed tags are removed before recalculating. Set `ONLY_REMOVE_RECALCULATED_TAGS = True` to only remove a managed tag when the calculation produces a replacement tag of the same kind, preserving manually added tags on performers who would not otherwise receive a tag of that kind.
+By default, only a managed tag is removed when the calculation produces a replacement tag of the same kind, preserving manually added tags on performers who would not otherwise receive a tag of that kind. Set `ONLY_REMOVE_RECALCULATED_TAGS = False` to remove all managed tags before recalculating instead.
 
 ### Credits
 @badde57 @feederbox826 @melon-scientist 

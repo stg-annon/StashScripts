@@ -50,7 +50,7 @@ def run_calculator():
     # get performers with measurements
     performers = stash.find_performers(fragment=PERFORMER_FRAGMENT)
 
-    if getattr(config, "ONLY_REMOVE_RECALCULATED_TAGS", False):
+    if getattr(config, "ONLY_REMOVE_RECALCULATED_TAGS", True):
         log.info("Parsing Performers...")
         removal_updates = defaultdict(list)
         for p in performers:
