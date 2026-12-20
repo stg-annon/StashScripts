@@ -13,5 +13,14 @@ TAGS_TO_USE = (
     BreastCup,
     HeightType,
     HipSize,
-    BodyMassIndex
+    BodyMassIndex,
+    HairColor,
+    EyeColor,
+    Tattoos,
+    Piercings,
 )
+
+# When True, managed tags are only removed from a performer when the calculation
+# produces a replacement tag of the same kind. Manually set tags are kept if the
+# performer would not get a calculated tag of that kind.
+ONLY_REMOVE_RECALCULATED_TAGS = True
