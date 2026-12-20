@@ -214,7 +214,6 @@ class HairColor(StashTagEnum):
     BLUE        = StashTagDC(name="Hair: Blue", description="Performer's hair color is blue")
     GREEN       = StashTagDC(name="Hair: Green", description="Performer's hair color is green")
     HAZEL       = StashTagDC(name="Hair: Hazel", description="Performer's hair color is hazel")
-    AMBER       = StashTagDC(name="Hair: Amber", description="Performer's hair color is amber")
     PURPLE      = StashTagDC(name="Hair: Purple", description="Performer's hair color is purple")
     VARIOUS     = StashTagDC(name="Hair: Various", description="Performer has various/colored hair")
 
@@ -225,10 +224,6 @@ class EyeColor(StashTagEnum):
     HAZEL       = StashTagDC(name="Eyes: Hazel", description="Performer's eye color is hazel")
     GREY        = StashTagDC(name="Eyes: Grey", description="Performer's eye color is grey")
     AMBER       = StashTagDC(name="Eyes: Amber", description="Performer's eye color is amber")
-    BLACK       = StashTagDC(name="Eyes: Black", description="Performer's eye color is black")
-    RED         = StashTagDC(name="Eyes: Red", description="Performer's eye color is red")
-    PURPLE      = StashTagDC(name="Eyes: Purple", description="Performer's eye color is purple")
-    VARIOUS     = StashTagDC(name="Eyes: Various", description="Performer has various/other eye color")
 
 class Tattoos(StashTagEnum):
     YES = StashTagDC(name="Tattoos: Yes", description="Performer has tattoos")
@@ -258,7 +253,6 @@ HAIR_COLOR_MAP = [
     (re.compile(r'blue|\bblau|\bblauw|\bbleu|azul|azzurr|\bblu\b|青'), HairColor.BLUE),
     (re.compile(r'green|gr[uü]n|groen|\bvert|verde|緑'), HairColor.GREEN),
     (re.compile(r'hazel|haselnuss|hazelnoot|noisette|avellana|nocciola|avel[aã]'), HairColor.HAZEL),
-    (re.compile(r'amber|bernstein|ambre|[aá]mbar|ambra'), HairColor.AMBER),
     (re.compile(r'purple|violet|lila|paars|viola|roxo|morad[oa]|紫'), HairColor.PURPLE),
     (re.compile(r'colou?r(?:ed|ful)?|dyed|tinted|various|multi|mixed|rainbow|neon|ombre'), HairColor.VARIOUS),
 ]
@@ -280,11 +274,7 @@ EYE_COLOR_MAP = [
     (re.compile(r'\bgr[ae]y|silver|\bgrau|grijs|\bgris|grigi|cinza|grisalh|canos[oa]|ginpatsu|\bgin\b|silber|zilver|argent|plat[ae]ad|銀'), EyeColor.GREY),
     (re.compile(r'blue|\bblau|\bblauw|\bbleu|azul|azzurr|\bblu\b|青'), EyeColor.BLUE),
     (re.compile(r'green|gr[uü]n|groen|\bvert|verde|緑'), EyeColor.GREEN),
-    (re.compile(r'black|ebony|raven|schwarz|zwart|\bnoire?\b|negr[oa]|\bner[oa]\b|pret[oa]\b|kurokami|\bkuro|burakku|黒'), EyeColor.BLACK),
-    (re.compile(r'\bred|\brot\b|\brood\b|\broj[oa]\b|ross[oa]|vermelh|\brouge|赤'), EyeColor.RED),
-    (re.compile(r'purple|violet|lila|paars|viola|roxo|morad[oa]|紫'), EyeColor.PURPLE),
     (re.compile(r'brunet|br[uü]nett|brown|chestnut|chocolate|braun|bruin|\bbrun[ea]?\b|bruno|bruna|marr[oó]n|marrone|castan|casta[nñ]|ch[aâ]tain|kastanie|moren[oa]|chapatsu|buraun|茶'), EyeColor.BROWN),
-    (re.compile(r'colou?r(?:ed|ful)?|dyed|tinted|various|multi|mixed|rainbow|neon|ombre'), EyeColor.VARIOUS),
 ]
 
 EYE_COLOR_NONE = re.compile(r'unknown|bald|n/a|^none$|^no$|^-$')
@@ -296,7 +286,7 @@ def parse_eye_color(value):
     for pattern, color in EYE_COLOR_MAP:
         if pattern.search(text):
             return color
-    return EyeColor.VARIOUS
+    return None
 
 NEGATIVE_MARKS = re.compile(r'^(?:none|no|n/?a|nil|unknown|0)\b|^-$')
 
