@@ -28,6 +28,9 @@ weight
 height_cm
 ethnicity
 gender
+hair_color
+tattoos
+piercings
 """
 
 class StashPerformer:
@@ -65,17 +68,22 @@ class StashPerformer:
         self.match_body_shapes()
         self.set_type_descriptor()
 
+        self.set_hair_color()
+        self.set_tattoos()
+        self.set_piercings()
+
     def parse_measurements(self):
         if self.weight:
             self.weight = float(self.weight)
         if self.height_cm:
             self.height_cm = float(self.height_cm)
 
-        self.measurements = self.measurements.replace(" ", "")
+        if not self.measurements or not self.measurements.strip():
+            log.debug(f"No measurements found for {str(self)}")
+            self.measurements = ""
+            return
 
-        if self.measurements == "":
-           log.debug(f"No measurements found for {str(self)}")
-           return
+        self.measurements = self.measurements.replace(" ", "")
 
         # Full Measurements | Band, Cup Size, Waist, Hips | Example: "32D-28-34"
         if band_cup_waist_hips := re.match(r'^(?P<band>\d+)(?P<cupsize>[a-zA-Z]+)\-(?P<waist>\d+)\-(?P<hips>\d+)$', self.measurements):
@@ -205,6 +213,22 @@ class StashPerformer:
     def set_bmi_tag(self):
         if bmi_tag := calculate_bmi(self):
             self.tags_list.append(bmi_tag)
+
+    def set_hair_color(self):
+        if hair_color := parse_hair_color(getattr(self, "hair_color", None)):
+            self.tags_list.append(hair_color)
+
+    def set_tattoos(self):
+        has_tattoos = parse_marks(getattr(self, "tattoos", None))
+        if has_tattoos is None:
+            return
+        self.tags_list.append(Tattoos.YES if has_tattoos else Tattoos.NO)
+
+    def set_piercings(self):
+        has_piercings = parse_marks(getattr(self, "piercings", None))
+        if has_piercings is None:
+            return
+        self.tags_list.append(Piercings.YES if has_piercings else Piercings.NO)
 
     def get_tag_updates(self, tag_updates={}):
         for tag_enum in self.tags_list:

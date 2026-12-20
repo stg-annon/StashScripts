@@ -13,5 +13,8 @@ TAGS_TO_USE = (
     BreastCup,
     HeightType,
     HipSize,
-    BodyMassIndex
+    BodyMassIndex,
+    HairColor,
+    Tattoos,
+    Piercings,
 )

@@ -1,16 +1,18 @@
 import operator
+import re
 from enum import Enum
 from dataclasses import dataclass, field
 
 @dataclass
 class StashTagDC:
+    name: str = None
     threshold: tuple = None
     description: str = ""
     aliases: list[str] = field(default_factory=list)
     image: str = None
 
     def tag_create_input(self, tag_name, alias_id):
-        create_input = {"name": tag_name}
+        create_input = {"name": self.name or tag_name}
         create_input["description"] =  "[Managed By: PBC Plugin]\n"+self.description
         self.aliases.append(alias_id)
         create_input["aliases"] = self.aliases
@@ -193,6 +195,81 @@ class ButtSize(StashTagEnumComparable):
     LARGE   = StashTagDC(threshold=(operator.lt, 44))
     HUGE    = StashTagDC(threshold=(operator.lt, 48))
     MASSIVE = StashTagDC(threshold=(operator.ge, 48))
+
+class HairColor(StashTagEnum):
+    BLONDE      = StashTagDC(name="Hair: Blonde", description="Performer's hair color is blonde")
+    PLATINUM    = StashTagDC(name="Hair: Platinum", description="Performer's hair color is platinum")
+    STRAWBERRY  = StashTagDC(name="Hair: Strawberry", description="Performer's hair color is strawberry blonde")
+    DIRTY_BLONDE = StashTagDC(name="Hair: Dirty Blonde", description="Performer's hair color is dirty blonde")
+    LIGHT_BROWN = StashTagDC(name="Hair: Light Brown", description="Performer's hair color is light brown")
+    BROWN       = StashTagDC(name="Hair: Brown", description="Performer's hair color is brown")
+    DARK_BROWN  = StashTagDC(name="Hair: Dark Brown", description="Performer's hair color is dark brown")
+    BLACK       = StashTagDC(name="Hair: Black", description="Performer's hair color is black")
+    RED         = StashTagDC(name="Hair: Red", description="Performer's hair color is red")
+    AUBURN      = StashTagDC(name="Hair: Auburn", description="Performer's hair color is auburn")
+    GINGER      = StashTagDC(name="Hair: Ginger", description="Performer's hair color is ginger")
+    GREY        = StashTagDC(name="Hair: Grey", description="Performer's hair color is grey")
+    WHITE       = StashTagDC(name="Hair: White", description="Performer's hair color is white")
+    PINK        = StashTagDC(name="Hair: Pink", description="Performer's hair color is pink")
+    BLUE        = StashTagDC(name="Hair: Blue", description="Performer's hair color is blue")
+    GREEN       = StashTagDC(name="Hair: Green", description="Performer's hair color is green")
+    HAZEL       = StashTagDC(name="Hair: Hazel", description="Performer's hair color is hazel")
+    AMBER       = StashTagDC(name="Hair: Amber", description="Performer's hair color is amber")
+    PURPLE      = StashTagDC(name="Hair: Purple", description="Performer's hair color is purple")
+
+class Tattoos(StashTagEnum):
+    YES = StashTagDC(name="Tattoos: Yes", description="Performer has tattoos")
+    NO  = StashTagDC(name="Tattoos: No", description="Performer does not have tattoos")
+
+class Piercings(StashTagEnum):
+    YES = StashTagDC(name="Piercings: Yes", description="Performer has piercings")
+    NO  = StashTagDC(name="Piercings: No", description="Performer does not have piercings")
+
+# Hair color mapping adapted from PerformersToolkit (SW_WORDS / swatchKey)
+HAIR_COLOR_MAP = [
+    (re.compile(r'strawberry|rotblond|ross[oa] ?tiziano|venezian'), HairColor.STRAWBERRY),
+    (re.compile(r'salt\s*(?:and|&|n)\s*pepper'), HairColor.GREY),
+    (re.compile(r'dirty[\s-]*blond|dunkelblond|donkerblond|dark[\s-]*blond|ash[\s-]*brown'), HairColor.DIRTY_BLONDE),
+    (re.compile(r'platinum|platin|platine|platino|hellblond|lichtblond|ice[\s-]*blond'), HairColor.PLATINUM),
+    (re.compile(r'light[\s-]*brown|hellbraun|lichtbruin|ch[aâ]tain[\s-]*clair|casta[nñ]o[\s-]*claro|castanho[\s-]*claro|castano[\s-]*chiaro|caramel|golden[\s-]*brown'), HairColor.LIGHT_BROWN),
+    (re.compile(r'dark[\s-]*brown|dunkelbraun|donkerbruin|ch[aâ]tain[\s-]*fonc|brun[\s-]*fonc|casta[nñ]o[\s-]*oscuro|castanho[\s-]*escuro|castano[\s-]*scuro|espresso'), HairColor.DARK_BROWN),
+    (re.compile(r'auburn|mahogany|titian|kupfer|koper(?!.)|cobriz|ramato'), HairColor.AUBURN),
+    (re.compile(r'ginger|copper|orange|rousse?\b|\broux\b|pelirroj|ruiv[oa]|rothaarig|roodharig|akage|赤毛'), HairColor.GINGER),
+    (re.compile(r'blond|yellow|gold|honey|sandy|flaxen|champagne|\bgelb|\bgeel\b|\bjaune|amarill|giall[oa]|amarel|rubi[oa]\b|biond[oa]|lour[oa]\b|loir[oa]\b|kinpatsu|burondo|金髪|金'), HairColor.BLONDE),
+    (re.compile(r'brunet|br[uü]nett|brown|chestnut|chocolate|braun|bruin|\bbrun[ea]?\b|bruno|bruna|marr[oó]n|marrone|castan|casta[nñ]|ch[aâ]tain|kastanie|moren[oa]|chapatsu|buraun|茶'), HairColor.BROWN),
+    (re.compile(r'black|ebony|raven|schwarz|zwart|\bnoire?\b|negr[oa]|\bner[oa]\b|pret[oa]\b|kurokami|\bkuro|burakku|黒'), HairColor.BLACK),
+    (re.compile(r'\bred|\brot\b|\brood\b|\broj[oa]\b|ross[oa]|vermelh|\brouge|赤'), HairColor.RED),
+    (re.compile(r'\bgr[ae]y|silver|\bgrau|grijs|\bgris|grigi|cinza|grisalh|canos[oa]|ginpatsu|\bgin\b|silber|zilver|argent|plat[ae]ad|銀'), HairColor.GREY),
+    (re.compile(r'white|wei[sß]|\bwit\b|blanc|bianc|branc|shiraga|白'), HairColor.WHITE),
+    (re.compile(r'pink|fuchsia|magenta|rosa\b|\brose\b|roze'), HairColor.PINK),
+    (re.compile(r'blue|\bblau|\bblauw|\bbleu|azul|azzurr|\bblu\b|青'), HairColor.BLUE),
+    (re.compile(r'green|gr[uü]n|groen|\bvert|verde|緑'), HairColor.GREEN),
+    (re.compile(r'hazel|haselnuss|hazelnoot|noisette|avellana|nocciola|avel[aã]'), HairColor.HAZEL),
+    (re.compile(r'amber|bernstein|ambre|[aá]mbar|ambra'), HairColor.AMBER),
+    (re.compile(r'purple|violet|lila|paars|viola|roxo|morad[oa]|紫'), HairColor.PURPLE),
+]
+
+HAIR_COLOR_NONE = re.compile(r'various|multi|mixed|other|unknown|bald|n/a|^none$|rainbow|^-$')
+
+def parse_hair_color(value):
+    text = str(value or "").lower().strip()
+    if not text or HAIR_COLOR_NONE.search(text):
+        return None
+    for pattern, color in HAIR_COLOR_MAP:
+        if pattern.search(text):
+            return color
+    return None
+
+NEGATIVE_MARKS = re.compile(r'^(?:none|no|n/?a|nil|unknown|0)\b|^-$')
+
+def parse_marks(value):
+    text = str(value or "").strip()
+    if not text:
+        return None
+    lowered = text.lower().strip(" .")
+    if NEGATIVE_MARKS.match(lowered):
+        return False
+    return True
          
 # https://www.ncbi.nlm.nih.gov/books/NBK541070/
 def calculate_bmi(performer):
