@@ -216,6 +216,7 @@ class HairColor(StashTagEnum):
     HAZEL       = StashTagDC(name="Hair: Hazel", description="Performer's hair color is hazel")
     AMBER       = StashTagDC(name="Hair: Amber", description="Performer's hair color is amber")
     PURPLE      = StashTagDC(name="Hair: Purple", description="Performer's hair color is purple")
+    COLORED     = StashTagDC(name="Hair: Colored", description="Performer has colored/dyed hair")
 
 class Tattoos(StashTagEnum):
     YES = StashTagDC(name="Tattoos: Yes", description="Performer has tattoos")
@@ -247,9 +248,10 @@ HAIR_COLOR_MAP = [
     (re.compile(r'hazel|haselnuss|hazelnoot|noisette|avellana|nocciola|avel[aã]'), HairColor.HAZEL),
     (re.compile(r'amber|bernstein|ambre|[aá]mbar|ambra'), HairColor.AMBER),
     (re.compile(r'purple|violet|lila|paars|viola|roxo|morad[oa]|紫'), HairColor.PURPLE),
+    (re.compile(r'colou?r(?:ed|ful)?|dyed|tinted|various|multi|mixed|rainbow|neon|ombre'), HairColor.COLORED),
 ]
 
-HAIR_COLOR_NONE = re.compile(r'various|multi|mixed|other|unknown|bald|n/a|^none$|rainbow|^-$')
+HAIR_COLOR_NONE = re.compile(r'other|unknown|bald|n/a|^none$|^-$')
 
 def parse_hair_color(value):
     text = str(value or "").lower().strip()
