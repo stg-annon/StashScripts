@@ -15,6 +15,7 @@ TAGS_TO_USE = (
     HipSize,
     BodyMassIndex,
     HairColor,
+    EyeColor,
     Tattoos,
     Piercings,
 )

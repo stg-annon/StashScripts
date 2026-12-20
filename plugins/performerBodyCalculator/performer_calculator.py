@@ -29,6 +29,7 @@ height_cm
 ethnicity
 gender
 hair_color
+eye_color
 tattoos
 piercings
 tags { id }
@@ -70,6 +71,7 @@ class StashPerformer:
         self.set_type_descriptor()
 
         self.set_hair_color()
+        self.set_eye_color()
         self.set_tattoos()
         self.set_piercings()
 
@@ -218,6 +220,10 @@ class StashPerformer:
     def set_hair_color(self):
         if hair_color := parse_hair_color(getattr(self, "hair_color", None)):
             self.tags_list.append(hair_color)
+
+    def set_eye_color(self):
+        if eye_color := parse_eye_color(getattr(self, "eye_color", None)):
+            self.tags_list.append(eye_color)
 
     def set_tattoos(self):
         has_tattoos = parse_marks(getattr(self, "tattoos", None))
